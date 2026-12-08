@@ -1,0 +1,12 @@
+[
+  {
+    "id": "opp-list",
+    "desc": "Five automation opportunities written to opportunities.md",
+    "passes": true
+  },
+  {
+    "id": "sources",
+    "desc": "Every opportunity cites a line in customer_brief.md",
+    "passes": false
+  }
+]

@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+traces/*.jsonl
+out/*
+!out/.gitkeep
+m2_harness/workspace/PROGRESS.md
+m2_harness/workspace/opportunities.md
+m4_rag/memory.json
+sbom*.json

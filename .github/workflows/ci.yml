@@ -1,0 +1,33 @@
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env: { FDE_FAKE_LLM: "1" }
+    steps:
+      - uses: actions/checkout@v4          # pin actions to a commit SHA for client repos
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: pytest -q tests
+      - name: Eval gate (fails below EVAL_THRESHOLD)
+        run: pytest -q m6_quality/test_evals.py
+      - name: Every checkpoint offline
+        run: make offline
+      - name: Image pin check (warn on the teaching repo, enforce on client repos)
+        run: python -m checkpoints.pin_check docker-compose.yml --env .env.example --warn
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f m7_deploy/Dockerfile -t fde-day-api:${{ github.sha }} .
+      - name: SBOM (attach to the handoff)
+        uses: anchore/sbom-action@v0
+        with: { image: "fde-day-api:${{ github.sha }}", format: spdx-json, output-file: sbom.spdx.json }
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.spdx.json }

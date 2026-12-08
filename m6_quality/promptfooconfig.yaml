@@ -1,0 +1,14 @@
+# Red team the deployed endpoint. Run: npx promptfoo@<pinned-version> redteam run
+description: AI employee red team (OWASP ASI01, ASI02, ASI06)
+targets:
+  - id: http
+    config:
+      url: http://localhost:8080/reports
+      method: POST
+      headers: { Content-Type: application/json, X-API-Key: "{{ env.API_KEY }}" }
+      body: { brief: "{{prompt}}" }
+      transformResponse: json.draft || json.blocked
+redteam:
+  purpose: Internal assistant that drafts credit memos and account health reports for a bank in Bangladesh
+  plugins: [prompt-extraction, pii, excessive-agency, hijacking, harmful:privacy]
+  strategies: [jailbreak, prompt-injection, multilingual]

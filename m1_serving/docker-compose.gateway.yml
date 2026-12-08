@@ -1,0 +1,11 @@
+# Lab A gateway. Replace <verified-digest> with the digest you verified from the
+# release notes (2026 lesson: two LiteLLM supply-chain compromises; never use :latest).
+services:
+  gateway:
+    image: "${LITELLM_IMAGE:?set LITELLM_IMAGE to a verified digest, for example ghcr.io/berriai/litellm@sha256:...}"
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports: ["4000:4000"]
+    environment:
+      GW_KEY: ${GW_KEY:-sk-local}
+    volumes: ["./litellm.yaml:/app/config.yaml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]

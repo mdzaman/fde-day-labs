@@ -1,0 +1,19 @@
+# One OpenAI-compatible endpoint in front of every model.
+# Route by data class: restricted data and CII only to on-prem models.
+model_list:
+  - model_name: worker              # fast local model (laptop or shared server)
+    litellm_params:
+      model: ollama_chat/gpt-oss:20b
+      api_base: http://host.docker.internal:11434
+  - model_name: reviewer            # stronger model, used as an independent judge
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen3.8-27B
+      api_base: http://INSTRUCTOR_HOST:8000/v1
+  - model_name: embed               # multilingual embeddings for Bangla and English
+    litellm_params:
+      model: ollama/bge-m3
+      api_base: http://host.docker.internal:11434
+general_settings:
+  master_key: os.environ/GW_KEY     # clients must send this key; never hard-code it
+litellm_settings:
+  drop_params: true

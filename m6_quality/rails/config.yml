@@ -1,0 +1,17 @@
+# NeMo Guardrails 0.25 (pre-1.0: pin the version; LLMRails is deprecated, removal >= 0.27.0).
+# Use alongside m6_quality/rails.py, which is the deterministic backstop.
+models:
+  - type: main
+    engine: openai
+    model: worker
+    parameters:
+      base_url: http://localhost:4000/v1
+rails:
+  input:
+    flows:
+      - self check input
+      - mask sensitive data on input
+  output:
+    flows:
+      - self check output
+      - self check facts

@@ -1,0 +1,33 @@
+# Full stack. Before a client deployment: replace every tag with a verified digest
+# (python -m checkpoints.pin_check docker-compose.yml fails on :latest, :main or missing tags).
+services:
+  db:
+    image: "${PGVECTOR_IMAGE:-pgvector/pgvector:pg16}"   # needs pgvector >= 0.8.7
+    environment: { POSTGRES_USER: fde, POSTGRES_PASSWORD: "${DB_PASSWORD:-fde}", POSTGRES_DB: fde }
+    volumes: ["./m4_rag/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro", "pgdata:/var/lib/postgresql/data"]
+  gateway:
+    image: "${LITELLM_IMAGE:?set LITELLM_IMAGE to a verified digest, for example ghcr.io/berriai/litellm@sha256:...}"
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment: { GW_KEY: "${GW_KEY:-sk-local}" }
+    volumes: ["./m1_serving/litellm.yaml:/app/config.yaml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  api:
+    build: { context: ., dockerfile: m7_deploy/Dockerfile }
+    ports: ["8080:8080"]
+    environment:
+      GW_URL: http://gateway:4000/v1
+      GW_KEY: "${GW_KEY:-sk-local}"
+      EMBED_URL: http://gateway:4000/v1
+      EMBED_MODEL: embed
+      API_KEY: "${API_KEY:-dev-key}"
+      DATABASE_URL: postgresql://fde:${DB_PASSWORD:-fde}@db/fde
+    depends_on: [db, gateway]
+  ui:
+    image: "${OPENWEBUI_IMAGE:-ghcr.io/open-webui/open-webui:main}"   # replace with a verified digest
+    ports: ["3000:8080"]
+    environment: { OPENAI_API_BASE_URL: http://gateway:4000/v1, OPENAI_API_KEY: "${GW_KEY:-sk-local}" }
+  n8n:
+    image: "${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:latest}"   # fair-code licence; replace with a verified digest
+    ports: ["5678:5678"]
+    environment: { API_KEY: "${API_KEY:-dev-key}" }
+volumes: { pgdata: {} }

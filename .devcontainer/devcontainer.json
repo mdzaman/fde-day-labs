@@ -1,0 +1,11 @@
+{
+  "name": "fde-day-labs",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y pandoc tesseract-ocr tesseract-ocr-ben && pip install -r requirements.txt && make test",
+  "containerEnv": { "FDE_FAKE_LLM": "1" },
+  "forwardPorts": [4000, 8080, 3000, 5678, 11434]
+}
