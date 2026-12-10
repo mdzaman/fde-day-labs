@@ -12,6 +12,7 @@ self-hosted AI employee stack, and every checkpoint prints evidence you paste in
 | D · AI employee team + approval | `m5_team/` | CP-5 | `make cp5` |
 | F · evals, tracing, guardrails | `m6_quality/` | CP-6 | `make cp6` |
 | G · outputs + deploy | `m7_deploy/` | CP-7 | `make cp7` then `make pins` |
+| Industry research | `research/` | before CP-8 | INDUSTRY.md: 12 lenses, sources, scored opportunities |
 | Capstone | `capstone/` | CP-8 | rubric on the course page |
 
 ## Quick start
@@ -61,6 +62,9 @@ Pin and hash-lock before client work. NeMo Guardrails (0.25) and the OTel GenAI 
 
 **[.github/](https://github.com/mdzaman/fde-day-labs/tree/main/.github)**
 - [.github/workflows/ci.yml](https://github.com/mdzaman/fde-day-labs/blob/main/.github/workflows/ci.yml)
+
+**[research/](https://github.com/mdzaman/fde-day-labs/tree/main/research)**
+- [research/INDUSTRY.md](https://github.com/mdzaman/fde-day-labs/blob/main/research/INDUSTRY.md)
 
 **[capstone/](https://github.com/mdzaman/fde-day-labs/tree/main/capstone)**
 - [capstone/discovery.md](https://github.com/mdzaman/fde-day-labs/blob/main/capstone/discovery.md)

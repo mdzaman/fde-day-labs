@@ -1,5 +1,12 @@
 # Discovery (capstone, phase 1: 8 minutes)
 
+Prepared first: research/INDUSTRY.md (industry research, 12 lenses).
+
+## Industry hypotheses tested
+| Hypothesis | Confirmed / wrong / open | Evidence |
+|---|---|---|
+|  |  |  |
+
 ## Sponsor and users
 - Sponsor:
 - Daily users and how many:
